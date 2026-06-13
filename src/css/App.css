@@ -1,0 +1,197 @@
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  margin: 0 auto;
+  padding: 20px;
+  .main-content {
+    background-color: #f8f9fa;
+    box-shadow:
+      0 4px 6px -1px rgb(0 0 0 / 0.05),
+      0 2px 4px -2px rgb(0 0 0 / 0.05);
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    flex-flow: column;
+    gap: 20px;
+    .total-balance-block {
+      .dashboard-header > h1 {
+        padding-left: 10px;
+      }
+      .balances {
+        .balance-item {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 20px;
+          border-radius: 12px;
+          box-shadow:
+            0 4px 6px -1px rgb(0 0 0 / 0.05),
+            0 2px 4px -2px rgb(0 0 0 / 0.05);
+          background-color: #fff;
+          width: 100%;
+          margin-bottom: 20px;
+          &.active {
+            background-color: #b2b6b9;
+          }
+          .balance-title {
+            font-size: 18px;
+            color: #6c757d;
+            margin-bottom: 10px;
+          }
+          .balance-amount {
+            font-size: 24px;
+            font-weight: 900;
+            color: #343a40;
+          }
+        }
+      }
+    }
+    .addPayment {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-direction: column;
+      flex-wrap: wrap;
+      background-color: #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow:
+        0 4px 6px -1px rgb(0 0 0 / 0.05),
+        0 2px 4px -2px rgb(0 0 0 / 0.05);
+      & > h2 {
+        font-size: 20px;
+        color: #343a40;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      form {
+        display: flex;
+        flex-flow: column wrap;
+        gap: 15px;
+        .formGroup {
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+          label {
+            font-size: 16px;
+            color: #6c757d;
+          }
+
+          input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s ease;
+            &:focus {
+              border-color: #007bff;
+              box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            }
+          }
+        }
+        .submitButton {
+          padding: 15px 30px;
+          background-color: #007bff;
+          width: 100%;
+          color: white;
+          border-radius: 12px;
+          transition: all 0.3s ease;
+          cursor: pointer;
+          &:hover {
+            background-color: #0056b3;
+          }
+        }
+      }
+    }
+  }
+  .sidebar {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-flow: column;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    max-height: 100vh;
+    scrollbar-width: thin;
+    overflow-y: auto;
+    box-shadow:
+      0 4px 6px -1px rgb(0 0 0 / 0.05),
+      0 2px 4px -2px rgb(0 0 0 / 0.05);
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    & > h2 {
+      font-size: 20px;
+      color: #343a40;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .transactions {
+      display: flex;
+      flex-flow: column;
+      gap: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      .transaction {
+        display: flex;
+        flex-flow: column;
+        position: relative;
+        box-shadow:
+          0 4px 6px -1px rgb(0 0 0 / 0.05),
+          0 2px 4px -2px rgb(0 0 0 / 0.05);
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 15px;
+        gap: 10px;
+        .transactionInfo {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          p {
+            font-size: 16px;
+            color: #343a40;
+            span {
+              font-weight: 700;
+            }
+          }
+        }
+        button {
+          position: absolute;
+          top: 15px;
+          right: 15px;
+          padding: 15px;
+          transition: all 0.3s ease;
+          background-color: transparent;
+          border: none;
+          cursor: pointer;
+
+          .closeButton {
+            width: 1px;
+            height: 15px;
+            background-color: #9b0404;
+            transform: rotate(45deg);
+            position: absolute;
+            top: 10px;
+            transition: all 0.3s ease;
+            &:nth-child(2) {
+              transform: rotate(-45deg);
+            }
+          }
+          &:hover .closeButton {
+            height: 20px;
+          }
+        }
+      }
+    }
+  }
+}
